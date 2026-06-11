@@ -10,8 +10,10 @@
  *
  * Locality is BEHAVIOR_LOCALITY_EVENT_SOURCE: the behavior runs on whichever
  * half the key was pressed on, so it can target the sensor local to that
- * half. This requires the behavior node to be enabled on BOTH halves, and the
- * node name to fit in the split transport's 16-byte behavior_dev field.
+ * half. This requires the behavior node to be enabled on BOTH halves, and
+ * the node name to be 8 chars or fewer: the BLE split relay truncates
+ * behavior names to ZMK_SPLIT_RUN_BEHAVIOR_DEV_LEN (9 bytes incl. NUL) and
+ * the peripheral resolves behaviors by that name.
  */
 #define DT_DRV_COMPAT zmk_behavior_paw32xx_res_cycle
 

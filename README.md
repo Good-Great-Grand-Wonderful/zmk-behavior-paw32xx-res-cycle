@@ -23,11 +23,11 @@ Add to your `config/west.yml`:
 ```yaml
 manifest:
   remotes:
-    - name: vinniefranco
-      url-base: https://github.com/vinniefranco
+    - name: gggw
+      url-base: https://github.com/Good-Great-Grand-Wonderful
   projects:
     - name: zmk-behavior-paw32xx-res-cycle
-      remote: vinniefranco
+      remote: gggw
       revision: main
 ```
 
@@ -71,14 +71,15 @@ that follow from this:
 
 - **A behavior can only target the sensor on the half its key is on.** Place
   the binding for each trackball on that trackball's half.
-- **The behavior node must be enabled on both halves** — the central needs it
+- **The behavior node must be enabled on both halves** - the central needs it
   to resolve locality before relaying, and the peripheral resolves the relayed
   name. Since `sensor_device` is required, point it at the local sensor on
   each half (a per-side devicetree override); instances on the "wrong" half
   are never invoked.
-- **Node names must be 15 characters or fewer.** The split relay payload is
-  `char behavior_dev[16]` and longer node names are truncated, breaking the
-  lookup on the peripheral.
+- **Node names must be 8 characters or fewer** (labels don't matter). The
+  BLE split relay truncates behavior names to
+  `ZMK_SPLIT_RUN_BEHAVIOR_DEV_LEN` (9 bytes including the terminator), and
+  the peripheral's lookup of the truncated name fails.
 
 Example for a split with one trackball per half, where the shared devicetree
 defines the nodes and each half's `.dts` sets the phandle:
