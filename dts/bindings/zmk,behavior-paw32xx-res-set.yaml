@@ -1,0 +1,51 @@
+# Copyright (c) 2026 Vincent Franco
+# SPDX-License-Identifier: MIT
+
+description: |
+  Sets the resolution (CPI) of a PAW32xx sensor to an absolute value.
+    param1: target CPI (clamped to [min-cpi, max-cpi]).
+    param2: persist flag - 0 = apply only (live preview), non-zero = apply and
+            save the raw value to flash (when `persistent`).
+
+compatible: "zmk,behavior-paw32xx-res-set"
+
+include: two_param.yaml
+
+properties:
+  sensor_device:
+    required: true
+    type: phandle
+    description: The target PAW32xx device to set the resolution on.
+  default-cpi:
+    required: true
+    type: int
+    description: |
+      CPI reported/applied before any persisted value loads. Should match the
+      sensor's res-cpi so host UIs show the true starting value.
+  min-cpi:
+    default: 608
+    type: int
+    description: Lower slider bound. PAW3222 accepts 608-4826.
+  max-cpi:
+    default: 4826
+    type: int
+    description: Upper slider bound. PAW3222 accepts 608-4826.
+  step-cpi:
+    default: 38
+    type: int
+    description: Slider granularity. PAW3222 truncates to multiples of 38.
+  persistent:
+    type: boolean
+    description: |
+      If enabled the raw CPI value is stored to flash and restored at power on.
+      Requires the settings subsystem.
+  save_delay:
+    default: 2000
+    type: int
+    description: Time in milliseconds to wait before saving to flash.
+  load_delay:
+    default: 0
+    type: int
+    description: |
+      A delay in milliseconds before the restored value is sent to the device,
+      in case the driver is not ready early in boot.
